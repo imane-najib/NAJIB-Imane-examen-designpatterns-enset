@@ -1,7 +1,10 @@
 package stage.ifm;
 
+import stage.ifm.DPStrategy.TarifExpress;
+import stage.ifm.DPStrategy.TarifStandard;
 import stage.ifm.entities.Colis;
 import stage.ifm.entities.Site;
+import stage.ifm.entities.Troncon;
 import stage.ifm.enums.TypeSite;
 
 import java.lang.reflect.Type;
@@ -10,7 +13,11 @@ import java.lang.reflect.Type;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        Colis colis = new Colis("REF1",-100);
-        System.out.println(colis.toString());
+        Site siteDepart = new Site("1234","siteDepart",TypeSite.DEPOT);
+        Site siteArrive = new Site("4567","siteArrive",TypeSite.CENTRE_TRI);
+        Troncon troncon = new Troncon(siteDepart,90.,siteArrive,new TarifExpress());
+        System.out.println(troncon.CalculerCout(100.));
+        troncon.setPolitiqueTarifaire(new TarifStandard());
+        System.out.println(troncon.CalculerCout(100.));
     }
 }

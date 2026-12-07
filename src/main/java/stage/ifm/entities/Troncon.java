@@ -1,14 +1,19 @@
 package stage.ifm.entities;
 
+import stage.ifm.DPStrategy.PolitiqueTarifaire;
+
 public class Troncon {
     private Site siteDepart;
     private Site siteArrivee;
     private Double distance;
 
-    public Troncon(Site siteDepart, Double distance, Site siteArrivee) {
+    private PolitiqueTarifaire politiqueTarifaire;
+
+    public Troncon(Site siteDepart, Double distance, Site siteArrivee, PolitiqueTarifaire politiqueTarifaire) {
         this.siteDepart = siteDepart;
         this.distance = distance;
         this.siteArrivee = siteArrivee;
+        this.politiqueTarifaire = politiqueTarifaire;
     }
 
     public Troncon() {
@@ -38,6 +43,10 @@ public class Troncon {
         this.siteArrivee = siteArrivee;
     }
 
+    public void setPolitiqueTarifaire(PolitiqueTarifaire politiqueTarifaire) {
+        this.politiqueTarifaire = politiqueTarifaire;
+    }
+
     @Override
     public String toString() {
         return "Troncon{" +
@@ -45,5 +54,14 @@ public class Troncon {
                 ", siteArrivee=" + siteArrivee +
                 ", distance=" + distance +
                 '}';
+    }
+
+
+    public Double CalculerCout(Double poids) {
+
+        return politiqueTarifaire.CalculerCout(
+                poids,
+                distance
+        );
     }
 }
