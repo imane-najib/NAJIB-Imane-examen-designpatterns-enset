@@ -1,7 +1,8 @@
 package stage.ifm.entities;
 
+import org.springframework.stereotype.Component;
 import stage.ifm.DPStrategy.PolitiqueTarifaire;
-
+@Component
 public class Troncon {
     private Site siteDepart;
     private Site siteArrivee;
