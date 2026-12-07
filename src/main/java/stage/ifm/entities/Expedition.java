@@ -11,5 +11,19 @@ public class Expedition {
 
     private EtatExpedition etatExpedition;
 
+    public Colis getColis() {
+        return colis;
+    }
 
+    public void setColis(Colis colis) {
+        this.colis = colis;
+    }
+
+    public EtatExpedition getEtatExpedition() {
+        return etatExpedition;
+    }
+
+    public void setEtatExpedition(EtatExpedition etatExpedition) {
+        this.etatExpedition = etatExpedition;
+    }
 }
