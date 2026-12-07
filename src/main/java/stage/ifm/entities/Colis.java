@@ -2,11 +2,11 @@ package stage.ifm.entities;
 
 
 
-public class colis {
+public class Colis {
     private String Ref;
     private Double Poids;
 
-    public colis(String Ref, double poids) {
+    public Colis(String Ref, double poids) {
 
 
         if (poids <= 0) {
@@ -37,7 +37,7 @@ public class colis {
 
     @Override
     public String toString() {
-        return "colis{" +
+        return "Colis{" +
                 "Ref='" + Ref + '\'' +
                 ", Poids=" + Poids +
                 '}';
