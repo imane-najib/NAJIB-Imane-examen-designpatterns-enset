@@ -1,11 +1,14 @@
 package stage.ifm.entities;
 
+
+import org.springframework.stereotype.Component;
 import stage.ifm.DPObserver.ObservateurExpedition;
+import stage.ifm.aspects.SecuredBy;
 import stage.ifm.enums.EtatExpedition;
 
 import java.util.ArrayList;
 import java.util.List;
-
+@Component
 public class Expedition {
     private Colis colis;
 
@@ -108,7 +111,7 @@ public class Expedition {
     }
 
 
-
+    @SecuredBy(roles={"AGENT"})
     public void expedier() {
 
         if (this.etatExpedition != EtatExpedition.PREPARATION) {
@@ -152,11 +155,7 @@ public class Expedition {
 
 
     public void ajouterObservateur(ObservateurExpedition observateur) {
-
-
-
             observers.add(observateur);
-
     }
 
 
