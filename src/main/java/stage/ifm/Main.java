@@ -1,5 +1,7 @@
 package stage.ifm;
 
+import stage.ifm.DPAdapter.AncienCalculateurAdapter;
+import stage.ifm.DPAdapter.AncienCalculateurImpl;
 import stage.ifm.DPStrategy.TarifExpress;
 import stage.ifm.DPStrategy.TarifStandard;
 import stage.ifm.entities.Colis;
@@ -17,7 +19,7 @@ public class Main {
         Site siteArrive = new Site("4567","siteArrive",TypeSite.CENTRE_TRI);
         Troncon troncon = new Troncon(siteDepart,90.,siteArrive,new TarifExpress());
         System.out.println(troncon.CalculerCout(100.));
-        troncon.setPolitiqueTarifaire(new TarifStandard());
+        troncon.setPolitiqueTarifaire(new AncienCalculateurAdapter(new AncienCalculateurImpl()));
         System.out.println(troncon.CalculerCout(100.));
     }
 }
